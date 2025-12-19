@@ -1,0 +1,24 @@
+CREDITS & LIBRARIES
+-------------------
+
+1. FontAwesome Free v6.4.0
+   - License: CC BY 4.0 (Icons), MIT (Code)
+   - URL: https://fontawesome.com
+
+2. Flatpickr v4.6.13
+   - License: MIT
+   - URL: https://flatpickr.js.org/
+
+3. Chart.js v4.3.0
+   - License: MIT
+   - URL: https://www.chartjs.org/
+
+4. Google Fonts (Inter)
+   - License: OFL (Open Font License)
+   - URL: https://fonts.google.com/specimen/Inter
+
+5. Mixkit (Sound Effects)
+   - License: Stock Audio Free License
+   - URL: https://mixkit.co/
+
+All other code is custom written for SlotMaster.

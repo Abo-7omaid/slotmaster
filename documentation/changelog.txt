@@ -1,0 +1,13 @@
+v1.0.0 - Initial Release (December 20, 2025)
+--------------------------------------------
+- Initial release of SlotMaster.
+- Features:
+  - Multi-tenant SaaS architecture.
+  - Public booking page with glassmorphism design.
+  - Admin dashboard with analytics (Chart.js).
+  - Real-time sound notifications for new bookings.
+  - Email notifications.
+  - Customer CRM.
+  - Service & Availability management.
+  - CSV Export.
+  - Mobile responsive design.
