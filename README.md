@@ -30,7 +30,6 @@ SlotMaster is a premium, multi-tenant booking solution designed for salons, barb
 
 - **Modern Glassmorphism Design:** A beautiful, high-converting public booking page.
 - **Interactive Wizard:** Smooth step-by-step flow (Service Selection → Date & Time → Confirmation).
-- **Multi-Language Support:** Full **Arabic (RTL)** and English support.
 - **Dynamic Availability:** Smart time-slot calculation based on service duration and working hours.
 - **Mobile Responsive:** Optimized for all devices with a custom mobile sidebar.
 
@@ -109,8 +108,7 @@ SlotMaster is a premium, multi-tenant booking solution designed for salons, barb
 ├── includes/           # PHP Classes (Auth, Booking, Service, etc.)
 ├── sql/                # Single-file database installation
 ├── views/              # UI Views (Dashboard, Auth, etc.)
-├── booking.php         # Public Booking Page (English)
-├── booking_ar.php      # Public Booking Page (Arabic RTL)
+├── booking.php         # Public Booking Page
 ├── index.php           # Entry point
 └── LICENSE             # MIT License
 ```
