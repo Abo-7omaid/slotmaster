@@ -16,10 +16,10 @@ SlotMaster is a premium, multi-tenant booking solution designed for salons, barb
   <p align="center">
     <i>(Add your screenshots here to showcase the stunning UI)</i>
   </p>
-  <img src="https://via.placeholder.com/800x450.png?text=Dashboard+Overview" alt="Dashboard" width="800">
+  <img src="dashboard.png" alt="Dashboard" width="800">
   <br>
-  <img src="https://via.placeholder.com/400x225.png?text=Mobile+Booking" alt="Mobile Booking" width="400">
-  <img src="https://via.placeholder.com/400x225.png?text=Analytics+Chart" alt="Analytics" width="400">
+  <img src="mobile.png" alt="Mobile Booking" width="400">
+  <img src="Booking.png" alt="Analytics" width="400">
 </div>
 
 ---

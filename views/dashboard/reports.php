@@ -14,6 +14,11 @@ if (!isset($_SESSION['user_id'])) {
 
 $database = new Database();
 $db = $database->connect();
+
+if (!$db) {
+    die("Database connection failed. Please check your configuration.");
+}
+
 $bookingObj = new Booking($db);
 $user_id = $_SESSION['user_id'];
 

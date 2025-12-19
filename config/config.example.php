@@ -16,5 +16,5 @@ define('DB_CHARSET', 'utf8mb4');
  * Application Configuration
  */
 define('APP_NAME', 'SlotMaster');
-define('APP_URL', 'http://localhost/codecanyon');
+define('APP_URL', 'http://localhost/slotmaster');
 define('APP_VERSION', '1.0.0');
