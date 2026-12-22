@@ -1,124 +1,108 @@
-# 🚀 SlotMaster - Ultimate SaaS Appointment Booking System
+# SlotMaster — Appointment Booking System
 
-![PHP](https://img.shields.io/badge/PHP-8.0+-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Production--Ready-blue?style=for-the-badge)
-
-**Launch your own Appointment Booking SaaS today!**  
-SlotMaster is a premium, multi-tenant booking solution designed for salons, barbers, doctors, consultants, and service-based businesses. Built with high-performance PHP and a stunning modern UI, it’s the perfect tool to manage appointments, customers, and revenue.
+Multi-tenant **PHP 8 & MySQL** appointment booking web application designed for service-based businesses (salons, clinics, barbers, consultants). Built with object-oriented PHP, PDO prepared statements, a glassmorphism public booking page, and a responsive business dashboard.
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-<div align="center">
-  <p align="center">
-    <i>(Add your screenshots here to showcase the stunning UI)</i>
-  </p>
-  <img src="dashboard.png" alt="Dashboard" width="800">
-  <br>
-  <img src="mobile.png" alt="Mobile Booking" width="400">
-  <img src="Booking.png" alt="Analytics" width="400">
-</div>
+<p align="center">
+  <img src="dashboard.png" alt="Admin Dashboard" width="85%" />
+</p>
+<p align="center">
+  <img src="mobile.png" alt="Mobile Booking View" width="40%" />
+  <img src="Booking.png" alt="Booking Flow" width="40%" />
+</p>
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 🎨 **Stunning Booking Experience**
-
-- **Modern Glassmorphism Design:** A beautiful, high-converting public booking page.
-- **Interactive Wizard:** Smooth step-by-step flow (Service Selection → Date & Time → Confirmation).
-- **Dynamic Availability:** Smart time-slot calculation based on service duration and working hours.
-- **Mobile Responsive:** Optimized for all devices with a custom mobile sidebar.
-
-### 📊 **Powerful Admin Dashboard**
-
-- **Real-Time Analytics:** Interactive **Chart.js** graphs showing booking trends.
-- **Live Stats:** Instant view of Total Revenue, Today's Appointments, and Total Bookings.
-- **Recent Activity:** Monitor the latest bookings as they happen.
-
-### 🔔 **Smart Notifications System**
-
-- **Real-Time Alerts:** **"Ding" sound effect** and red notification badge for new bookings.
-- **Email Notifications:** Automatic email alerts sent to the business owner.
-- **In-App History:** A dedicated notifications center.
-
-### 👥 **Customer CRM & Management**
-
-- **Client Database:** Automatically builds a list of unique customers.
-- **Booking History:** Track customer loyalty and last visit dates.
-- **Direct Action:** One-click contact options.
-
-### 💼 **Business Tools**
-
-- **Service Management:** Custom prices, durations, and unlimited services.
-- **Availability Control:** Set your working hours and days off.
-- **Booking Workflow:** Manage statuses (Pending, Confirmed, Completed, Cancelled).
-- **CSV Export:** Professional reports for Excel/Google Sheets.
+- **Public Booking Page (`booking.php`):** Service selection, date/time scheduling, dynamic slot availability calculation based on service duration and working hours, and mobile-responsive UI.
+- **Business Dashboard (`views/dashboard/`):**
+  - Booking overview with analytics charts (**Chart.js**) and key metrics
+  - Appointment status management and full booking list (`bookings.php`)
+  - Service catalog CRUD with duration, price, currency, and active toggle (`services.php`)
+  - Working hours & availability configuration (`availability.php`)
+  - Customer directory & history (`customers.php`)
+  - Report export (`reports.php`)
+  - Notifications center with polling endpoint (`api/check_notifications.php`)
+  - Business profile & settings (`settings.php`)
+- **Authentication & Security:**
+  - Business registration, login, and logout (`views/auth/`)
+  - Password hashing with PHP's `password_hash()` / `password_verify()`
+  - Session-checked API endpoints (`401 Unauthorized` when unauthenticated)
+  - PDO database access layer
 
 ---
 
-## 🛠️ Technology Stack
+## Database Schema
 
-- **Backend:** PHP 8.0+ (Object-Oriented, PDO)
-- **Database:** MySQL 5.7+
-- **Frontend:** HTML5, CSS3 (Custom Premium Design), JavaScript (Vanilla)
-- **Libraries:** FontAwesome 6, Flatpickr (Calendar), Chart.js (Analytics)
-- **Security:** BCRYPT Password Hashing, PDO Prepared Statements, XSS Protection.
+Defined in `sql/install.sql` (**6 relational tables**, InnoDB, `utf8mb4`):
+
+| Table | Purpose |
+| :--- | :--- |
+| `users` | Accounts with role (`admin`, `business`) |
+| `business_profiles` | Business name, URL slug, contact details, logo, address |
+| `services` | Service definitions, duration (minutes), price, currency, status |
+| `bookings` | Scheduled customer bookings linked to services & businesses |
+| `working_hours` | Per-business availability schedule |
+| `notifications` | In-app notification records and unread tracking |
 
 ---
 
-## 🚀 Installation Guide
+## Project Structure
 
-### 1. Database Setup
+```text
+slotmaster/
+├── api/
+│   └── check_notifications.php   # JSON endpoint for unread notification count
+├── assets/css/style.css          # Application styling
+├── config/
+│   └── config.example.php        # Sample DB & app configuration
+├── documentation/                # Changelog, credits, and HTML docs
+├── includes/classes/             # OOP backend classes
+│   ├── Auth.php
+│   ├── Availability.php
+│   ├── Booking.php
+│   ├── Business.php
+│   ├── Database.php
+│   ├── Notification.php
+│   └── Service.php
+├── sql/install.sql               # MySQL/MariaDB schema
+├── views/
+│   ├── auth/                     # Login, register, logout
+│   └── dashboard/                # Dashboard pages + shared header/footer layout
+├── booking.php                   # Public booking page
+├── index.php                     # Entry point
+└── LICENSE                       # MIT License
+```
 
-1. Create a new MySQL database (e.g., `slotmaster_db`).
-2. Import the single SQL file located at `sql/install.sql`.
+---
 
-### 2. Configuration
+## Local Setup
 
-1. Open `config/config.php`.
-2. Update the database credentials:
-   ```php
-   define('DB_HOST', 'localhost');
-   define('DB_NAME', 'slotmaster_db');
-   define('DB_USER', 'root');
-   define('DB_PASS', ''); // Your password
+1. **Requirements:** PHP 8.0+ (with `pdo_mysql`), MySQL 5.7+ or MariaDB 10.4+, Apache/Nginx (or PHP built-in server).
+2. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Abo-7omaid/slotmaster.git
+   cd slotmaster
    ```
-3. Set your `APP_URL` (e.g., `http://localhost/slotmaster`).
-
-### 3. Launch
-
-- Open your browser and go to your installation URL.
-- **Register** a new business account.
-- Start setting up your services!
-
----
-
-## 📂 Folder Structure
-
-```
-/slotmaster
-├── api/                # Real-time notification endpoints
-├── assets/             # CSS, JS, Images
-├── config/             # Database configuration
-├── documentation/      # User guides and changelogs
-├── includes/           # PHP Classes (Auth, Booking, Service, etc.)
-├── sql/                # Single-file database installation
-├── views/              # UI Views (Dashboard, Auth, etc.)
-├── booking.php         # Public Booking Page
-├── index.php           # Entry point
-└── LICENSE             # MIT License
-```
+3. **Import the database:**
+   - Create a database named `slotmaster_db`.
+   - Import `sql/install.sql`.
+4. **Configure the app:**
+   - Copy `config/config.example.php` to `config/config.php`.
+   - Set your local `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, and `APP_URL` values. *(Be sure not to commit `config/config.php` or real passwords.)*
+5. **Open in browser:**
+   - Navigate to your configured `APP_URL` and register a business account.
 
 ---
 
-## 💡 Support
+## License
 
-For support, feature requests, or customization, please contact us via our CodeCanyon profile.
+Released under the [MIT License](LICENSE).
 
----
+## Author
 
-_© 2025 SlotMaster. All rights reserved._
+**Ahmed Alrubaiee** — [github.com/Abo-7omaid](https://github.com/Abo-7omaid)
